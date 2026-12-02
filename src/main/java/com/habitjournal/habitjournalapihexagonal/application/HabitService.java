@@ -7,17 +7,16 @@ import com.habitjournal.habitjournalapihexagonal.application.exceptions.HabitNot
 import com.habitjournal.habitjournalapihexagonal.domain.Habit;
 import com.habitjournal.habitjournalapihexagonal.domain.ports.in.CreateHabitUseCase;
 import com.habitjournal.habitjournalapihexagonal.domain.ports.in.RetrieveHabitsUseCase;
+import com.habitjournal.habitjournalapihexagonal.domain.ports.out.GamificationPort;
 import com.habitjournal.habitjournalapihexagonal.domain.ports.out.HabitRepositoryPort;
 
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class HabitService implements CreateHabitUseCase, RetrieveHabitsUseCase {
-    public HabitRepositoryPort getHabitRepositoryPort() {
-        return habitRepositoryPort;
-    }
 
     private final HabitRepositoryPort habitRepositoryPort;
+    private final GamificationPort gamificationPort;
 
     @Override
     public Habit create(Habit habit) {
@@ -27,7 +26,9 @@ public class HabitService implements CreateHabitUseCase, RetrieveHabitsUseCase {
         if (!habit.hasValidName()) {
             throw new IllegalArgumentException("El nombre del hábito no cumple con las reglas de negocio.");
         }
-        return habitRepositoryPort.save(habit);
+        Habit savedHabit = habitRepositoryPort.save(habit);
+        gamificationPort.notifyHabitCreation(1L, savedHabit.getId());
+        return savedHabit;
     }
 
     @Override

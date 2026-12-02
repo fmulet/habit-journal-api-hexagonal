@@ -13,18 +13,20 @@ import org.junit.jupiter.api.Test;
 import com.habitjournal.habitjournalapihexagonal.application.exceptions.DuplicateHabitException;
 import com.habitjournal.habitjournalapihexagonal.domain.Habit;
 import com.habitjournal.habitjournalapihexagonal.domain.LogEntry;
+import com.habitjournal.habitjournalapihexagonal.domain.ports.out.GamificationPort;
 import com.habitjournal.habitjournalapihexagonal.domain.ports.out.HabitRepositoryPort;
 import com.habitjournal.habitjournalapihexagonal.infrastructure.persistence.memory.FakeHabitRepository;
 
 class HabitServiceTest {
     private HabitService habitService;
     private HabitRepositoryPort habitRepository;
+    private GamificationPort gamificationPort;
 
     @BeforeEach
     void setUp() {
         // 1. Inyectamos manualmente el FakeRepository (versión String/UUID)
         habitRepository = new FakeHabitRepository();
-        habitService = new HabitService(habitRepository);
+        habitService = new HabitService(habitRepository, gamificationPort);
     }
 
     @Test

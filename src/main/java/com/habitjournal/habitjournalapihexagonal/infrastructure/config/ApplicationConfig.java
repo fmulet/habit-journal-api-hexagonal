@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import com.habitjournal.habitjournalapihexagonal.application.HabitService;
 import com.habitjournal.habitjournalapihexagonal.domain.ports.in.CreateHabitUseCase;
 import com.habitjournal.habitjournalapihexagonal.domain.ports.in.RetrieveHabitsUseCase;
+import com.habitjournal.habitjournalapihexagonal.domain.ports.out.GamificationPort;
 import com.habitjournal.habitjournalapihexagonal.domain.ports.out.HabitRepositoryPort;
 import com.habitjournal.habitjournalapihexagonal.infrastructure.persistence.mongo.HabitMongoAdapter;
 
@@ -25,12 +26,14 @@ public class ApplicationConfig {
     }
 
     @Bean
-    public CreateHabitUseCase createHabitUseCase(HabitRepositoryPort habitRepositoryPort) {
-        return new HabitService(habitRepositoryPort);
+    public CreateHabitUseCase createHabitUseCase(HabitRepositoryPort habitRepositoryPort,
+            GamificationPort gamificationPort) {
+        return new HabitService(habitRepositoryPort, gamificationPort);
     }
 
     @Bean
-    public RetrieveHabitsUseCase retrieveHabitsUseCase(HabitRepositoryPort habitRepositoryPort) {
-        return new HabitService(habitRepositoryPort);
+    public RetrieveHabitsUseCase retrieveHabitsUseCase(HabitRepositoryPort habitRepositoryPort,
+            GamificationPort gamificationPort) {
+        return new HabitService(habitRepositoryPort, gamificationPort);
     }
 }

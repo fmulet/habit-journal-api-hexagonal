@@ -10,7 +10,7 @@ POST http://localhost:8080/api/v1/habits
 Content-Type: application/json
 
 {
-  "name": "Leer 10 minutos",
+  "name": "Leer 30 minutos",
   "logs": [
     "2026-11-29T14:34:25.319551",
     "2026-11-30T14:34:25.319568"
